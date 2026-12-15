@@ -1,13 +1,14 @@
 # Taxi Booking – QA Automation Portfolio
 
+## 
+
 ## Project Overview
 
-This project demonstrates practical Quality Assurance (QA) and test automation skills using Python and Pytest.
+This project is a Python-based QA automation portfolio built around a taxi booking application. It demonstrates practical software testing skills using Pytest, with a focus on validating business logic, identifying defects, and building a reliable regression test suite.
 
-The project is based on taxi booking business scenarios, including fare calculation, booking decisions, booking status transitions and test reporting.
+The project covers fare calculations, booking decisions, booking status transitions, input validation, reusable fixtures, parametrized tests and HTML test reporting.
 
-The objective is to demonstrate structured test design, reusable test components, functional testing and defect investigation.
-
+**Main objective:** Demonstrate how structured test design and automation can improve software quality and support reliable application delivery.
 ## Technologies and Tools
 
 - Python
