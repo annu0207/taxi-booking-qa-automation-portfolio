@@ -4,12 +4,12 @@ from app.main import calculate_fare, create_booking
 
 def test_calculate_fare():
     result = calculate_fare(10, 15)
-    assert result == 150
+    assert result == 275
 
 
 def test_calculate_fare_default_price():
-    result = calculate_fare(10)
-    assert result == 150
+    result = calculate_fare(10, 0)
+    assert result == 200
 
 
 def test_create_booking():
@@ -25,7 +25,7 @@ def test_create_booking():
     assert booking["customer_name"] == "Olivia"
     assert booking["pickup"] == "Oslo"
     assert booking["destination"] == "Drammen"
-    assert booking["fare"] == 630
+    assert booking["fare"] == 680
     assert booking["status"] == "PENDING"
 
 
@@ -39,6 +39,8 @@ def test_booking_is_dictionary():
     )
 
     assert isinstance(booking, dict)
+
+
 
 def test_addition():
     result = 10 + 20

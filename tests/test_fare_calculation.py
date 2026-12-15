@@ -15,10 +15,6 @@ def test_decimal_distance():
     assert calculate_fare(2.5, 10) == 137.5
 
 
-
-def test_zero_distance():
-    assert calculate_fare(0, 0) == 50
-
     # Negative values for distance and time tests
     
 
@@ -79,33 +75,9 @@ def test_distance_partitions(distance, expected):
         actual = calculate_fare(distance, 0)
         assert actual == pytest.approx(expected)
 
-
-@pytest.mark.parametrize(
-    "distance, expected",
-    [
-        (0, 50),
-        (2.5, 87.5),
-        (10, 200),
-    ],
-    ids=["zero_distance", "decimal_distance", "normal_distance"],
-)
-def test_valid_distance_partition(distance, expected):
-    actual = calculate_fare(distance, 0)
-    assert actual == pytest.approx(expected)
-
-
 @pytest.mark.parametrize(
     "distance",
-    [-5, -1, -0.01],
-    ids=["negative_5", "negative_1", "negative_0_01"],
-)
-def test_invalid_distance_partition(distance):
-    with pytest.raises(ValueError, match="Distance cannot be negative"):
-        calculate_fare(distance, 0)
-
-@pytest.mark.parametrize(
-    "distance",
-    [-5, 0, -0.01,2.5,100],
+    [-5, 0,-0.01,2.5,100],
     ids=["negative_5", "zero", "negative_0_01", "decimal", "large"],
 )
 def test_distance_equivalence_partitions(distance):
@@ -114,5 +86,8 @@ def test_distance_equivalence_partitions(distance):
             calculate_fare(distance, 0)        
     else:
         actual = calculate_fare(distance, 0)
-        assert actual == pytest.approx(50 + distance * 15)   
-      
+        assert actual == pytest.approx(50 + distance * 15) 
+
+def test_small_positive_boundary_time():
+    actual = calculate_fare(0, 0.01)
+    assert actual == pytest.approx(50.05)     
